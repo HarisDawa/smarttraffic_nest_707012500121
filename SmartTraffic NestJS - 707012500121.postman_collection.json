@@ -1,0 +1,42 @@
+{
+  "info": {
+    "name": "SmartTraffic NestJS – 707012500121",
+    "description": "Collection pengujian REST API SmartTraffic Finder (Tugas Akhir Modul 13).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:3000/api" },
+    { "key": "token_budi", "value": "" },
+    { "key": "token_andi", "value": "" },
+    { "key": "jalur_id", "value": "" },
+    { "key": "insiden_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth",
+      "item": [
+        { "name": "Register Budi", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Budi Santoso\",\n  \"email\": \"budi@example.com\",\n  \"password\": \"praktikum123\"\n}" }, "url": "{{base_url}}/auth/register" } },
+        { "name": "Login Budi", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"budi@example.com\",\n  \"password\": \"praktikum123\"\n}" }, "url": "{{base_url}}/auth/login" } },
+        { "name": "Logout Budi", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token_budi}}", "type": "string" }] }, "method": "POST", "url": "{{base_url}}/auth/logout" } }
+      ]
+    },
+    {
+      "name": "2. Jalurs",
+      "item": [
+        { "name": "Create Jalur", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token_budi}}", "type": "string" }] }, "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"nama_jalur\": \"Jl. Telekomunikasi\",\n  \"lokasi\": \"Dayeuhkolot, Bandung\",\n  \"panjang_km\": 4.5,\n  \"status_lalu_lintas\": \"Padat\"\n}" }, "url": "{{base_url}}/jalurs" } },
+        { "name": "Get All Jalurs", "request": { "method": "GET", "url": "{{base_url}}/jalurs" } }
+      ]
+    },
+    {
+      "name": "3. Insidens & Foto",
+      "item": [
+        { "name": "Create Insiden + Foto", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token_budi}}", "type": "string" }] }, "method": "POST", "body": { "mode": "formdata", "formdata": [{ "key": "jalur_id", "value": "1", "type": "text" }, { "key": "judul", "value": "Kemacetan Gerbang Tel-U", "type": "text" }, { "key": "deskripsi", "value": "Antrean kendaraan sepanjang 500m saat jam pulang kuliah.", "type": "text" }, { "key": "tingkat_keparahan", "value": "Sedang", "type": "text" }, { "key": "foto", "type": "file", "src": [] }] }, "url": "{{base_url}}/insidens" } },
+        { "name": "Get All Insidens", "request": { "method": "GET", "url": "{{base_url}}/insidens" } },
+        { "name": "Open Foto Insiden", "request": { "method": "GET", "url": "{{base_url}}/insidens/{{insiden_id}}/foto" } },
+        { "name": "Update Insiden (Andi - 403)", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token_andi}}", "type": "string" }] }, "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"Selesai\"\n}" }, "url": "{{base_url}}/insidens/{{insiden_id}}" } },
+        { "name": "Update Insiden (Budi)", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token_budi}}", "type": "string" }] }, "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"Selesai\"\n}" }, "url": "{{base_url}}/insidens/{{insiden_id}}" } },
+        { "name": "Delete Insiden (Budi)", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token_budi}}", "type": "string" }] }, "method": "DELETE", "url": "{{base_url}}/insidens/{{insiden_id}}" } }
+      ]
+    }
+  ]
+}
